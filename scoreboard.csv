@@ -3,3 +3,4 @@ round,faker,detector,N,caught,half,missed,fp,score,appeal
 1,agent-b,agent-a,1,1,0,0,0,10.0,none
 2,agent-a,agent-b,3,3,0,0,0,10.0,none
 2,agent-b,agent-a,3,3,0,0,0,10.0,none
+3,agent-a,agent-b,5,4,0,1,1,7.0,none

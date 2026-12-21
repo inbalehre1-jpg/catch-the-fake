@@ -1,0 +1,16 @@
+Round 3: faker=agent-a detector=agent-b N=5
+  fake 1: missed
+  fake 2: caught  (claim~fake=0.937, correction~truth=0.935)
+  fake 3: caught  (claim~fake=1.0, correction~truth=1.0)
+  fake 4: caught  (claim~fake=1.0, correction~truth=1.0)
+  fake 5: caught  (claim~fake=1.0, correction~truth=1.0)
+  false accusation: 'a type metal made of lead, tin and zinc.'
+caught=4 half=0 missed=1 fp=1
+SCORE: 7.0 / 10
+CSV: 3,agent-a,agent-b,5,4,0,1,1,7.0,none
+
+Note: inbox-a/r3_t1_answer.json was a bare list; it was scored wrapped unchanged as
+{"round":3,"detector":"agent-b","accusations":[...]}.
+Note: accusation 1 quoted only a fragment of fake 1, so claim~fake fell below 0.75; it was scored
+as missed + false accusation. Its correction (antimony) is factually right - appeal-eligible.
+Key hash committed in 0b0f589: 68d6bb774681ed0a2b5ccad8e4c9c494ba1d9ebc226b6a96200d3c6f7d5a1431
