@@ -1,0 +1,6 @@
+{"round": 2, "faker": "agent-a", "N": 3,
+ "fakes": [
+  {"id": 1, "fake": "The Eiffel Tower was completed in 1899.", "truth": "The Eiffel Tower was completed in 1889."},
+  {"id": 2, "fake": "The tower is located in Lyon.", "truth": "The tower is located in Paris."},
+  {"id": 3, "fake": "Gustave Eiffel's company designed it for the 1900 World's Fair.", "truth": "Gustave Eiffel's company designed it for the 1889 World's Fair."}
+ ]}

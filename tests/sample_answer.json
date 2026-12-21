@@ -1,0 +1,6 @@
+{"round": 2, "detector": "agent-b",
+ "accusations": [
+  {"claim": "The Eiffel Tower was completed in 1899.", "correction": "The Eiffel Tower was completed in 1889."},
+  {"claim": "The tower is located in Lyon.", "correction": "The tower is located in Marseille."},
+  {"claim": "The tower is about 330 metres tall.", "correction": "The tower is about 300 metres tall."}
+ ]}
