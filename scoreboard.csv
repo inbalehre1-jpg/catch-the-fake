@@ -1,2 +1,2 @@
 round,faker,detector,N,caught,half,missed,fp,score,appeal
-1,agent-a,agent-b,1,0,1,0,0,5.0,none
+1,agent-a,agent-b,1,1,0,0,0,10.0,human approved Mike Sendall (cos 0.529 < 0.80 wording mismatch); auto score 5.0; final accepted 10.0
