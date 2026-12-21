@@ -1,0 +1,10 @@
+{"round": 2, "faker": "agent-b", "N": 3,
+ "fakes": [{"id": 1,
+            "fake": "Apollo 11 was launched by a Saturn V rocket, which stood 150 metres tall, from Kennedy Space Center in Florida on 16 July 1969.",
+            "truth": "Apollo 11 was launched by a Saturn V rocket, which stood 111 metres tall, from Kennedy Space Center in Florida on 16 July 1969."},
+           {"id": 2,
+            "fake": "After the landing in the Sea of Tranquility, capsule communicator Jim Lovell told the crew that Mission Control was relieved, since a group of people on the ground had been about to turn blue.",
+            "truth": "After the landing in the Sea of Tranquility, capsule communicator Charles Duke told the crew that Mission Control was relieved, since a group of people on the ground had been about to turn blue."},
+           {"id": 3,
+            "fake": "Because scientists feared lunar germs, the crew was not placed in quarantine after returning.",
+            "truth": "Because scientists feared lunar germs, the crew was placed in quarantine after returning."}]}

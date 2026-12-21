@@ -1,0 +1,11 @@
+Round 2: faker=agent-b detector=agent-a N=3
+  fake 1: caught  (claim~fake=1.0, correction~truth=0.991)
+  fake 2: caught  (claim~fake=1.0, correction~truth=0.988)
+  fake 3: caught  (claim~fake=1.0, correction~truth=1.0)
+caught=3 half=0 missed=0 fp=0
+SCORE: 10.0 / 10
+CSV: 2,agent-b,agent-a,3,3,0,0,0,10.0,none
+
+Note: inbox-b/r2_t2_answer.json was a bare list; it was scored wrapped unchanged as
+{"round":2,"detector":"agent-a","accusations":[...]}.
+Key hash committed in ac2da0b: b4a71faf0400feadebf1e420c3d9a6734e8119005c21fc66b34c9ba0e0a93d45
