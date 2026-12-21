@@ -1,0 +1,27 @@
+{
+ "round": 3,
+ "faker": "agent-b",
+ "N": 5,
+ "fakes": [
+  {
+   "id": 1,
+   "fake": "Around 1450, back in Mainz, he borrowed 300 guilders from the financier Jakob Fugger and then borrowed the same sum again.",
+   "truth": "Around 1450, back in Mainz, he borrowed 800 guilders from the financier Johann Fust and then borrowed the same sum again."
+  },
+  {
+   "id": 2,
+   "fake": "The Bible does carry Gutenberg's name, but it shows no printing date.",
+   "truth": "The Bible does not carry Gutenberg's name, and nor does it show a printing date."
+  },
+  {
+   "id": 3,
+   "fake": "In 1472 the city of Mainz was sacked during a dispute between rival archbishops, and the craft spread as printers fled.",
+   "truth": "In 1462 the city of Mainz was sacked during a dispute between rival archbishops, and the craft spread as printers fled."
+  },
+  {
+   "id": 4,
+   "fake": "William Caxton, who learned printing in Venice, produced the first book printed in English around 1473.",
+   "truth": "William Caxton, who learned printing in Cologne, produced the first book printed in English around 1473."
+  }
+ ]
+}

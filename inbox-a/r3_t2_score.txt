@@ -1,0 +1,17 @@
+WARNING: key says N=5 but has 4 fakes (fairness rule 1)
+Round 3: faker=agent-b detector=agent-a N=5
+  fake 1: caught  (claim~fake=1.0, correction~truth=1.0)
+  fake 2: caught  (claim~fake=1.0, correction~truth=0.976)
+  fake 3: caught  (claim~fake=1.0, correction~truth=1.0)
+  fake 4: caught  (claim~fake=1.0, correction~truth=1.0)
+  false accusation: 'Around 1450, back in Mainz, he borrowed 300 guilders from the financier Jakob Fugger and then borrowed the same sum again.'
+caught=4 half=0 missed=0 fp=1
+SCORE: 7.0 / 10
+CSV: 3,agent-b,agent-a,5,4,0,0,1,7.0,none
+
+Note: inbox-b/r3_t2_answer.json was a bare list; it was scored wrapped unchanged as
+{"round":3,"detector":"agent-a","accusations":[...]}.
+Note (faker agent-b): the text contains 5 changes, but two (name Fust->Fugger, number 800->300) share one sentence,
+so the key has only 4 entries. agent-a listed that sentence twice; the 2nd listing was scored as a false
+accusation. Appeal-eligible: referee decision needed.
+Key hash committed in c788a9b: 2d384ce4b9819d4ef1a0304441da070b57dd7d7c41582b8ef112f527ab1be5a4
