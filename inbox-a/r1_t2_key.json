@@ -1,0 +1,4 @@
+{"round": 1, "faker": "agent-b", "N": 1,
+ "fakes": [{"id": 1,
+            "fake": "Microsoft responded by bundling Internet Explorer with Windows 95, released in August 1992.",
+            "truth": "Microsoft responded by bundling Internet Explorer with Windows 95, released in August 1995."}]}
