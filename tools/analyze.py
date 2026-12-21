@@ -8,7 +8,8 @@ Writes debate.png (scores per round) and analysis.md (3 tables).
 Per-fake results come from score_turn.score_turn (automatic, before appeals).
 After appeals: if the final score is above the automatic one, every fake the
 detector missed or half-caught counts as caught (the referee accepted the answer).
-Fake TYPE comes from the key's "type" field; the keys have none, so it is inferred.
+Fake TYPE: manual override in tools/fake_types.csv (agent, round, fake_id, type) if a row
+exists, else the key's "type" field, else inferred (the keys have none).
 """
 import csv
 import glob
@@ -26,6 +27,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 NEG = {"not", "no", "never", "n't", "without", "did", "didn't", "neither"}
+
+
+faker_of = {"agent-b": "agent-a", "agent-a": "agent-b"}
 
 
 def p(*a):
@@ -47,6 +51,14 @@ def fake_type(f: dict) -> str:
     return "name/place" if cap else "other"
 
 
+def load_overrides() -> dict:
+    path = os.path.join(HERE, "fake_types.csv")
+    if not os.path.exists(path):
+        return {}
+    return {(r["agent"], int(r["round"]), int(r["fake_id"])): r["type"]
+            for r in csv.DictReader(open(path, encoding="utf-8"))}
+
+
 def load_answer(path: str, detector: str) -> dict:
     ans = st.load(path)
     if isinstance(ans, list):
@@ -64,7 +76,6 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     board = {(int(r["round"]), r["detector"]): r for r in csv.DictReader(open(p("scoreboard.csv"), encoding="utf-8"))}
     ans_files = {"agent-b": "inbox-a/r{r}*answer.json", "agent-a": "inbox-b/r{r}*answer.json"}
-    faker_of = {"agent-b": "agent-a", "agent-a": "agent-b"}
     turns = []
     for det in ("agent-a", "agent-b"):
         for r in (1, 2, 3):
@@ -120,16 +131,18 @@ def table_prf(turns: list) -> str:
 
 def table_types(turns: list) -> str:
     agg = {}
+    over = load_overrides()
     for t in turns:
         appealed = t["final"] > t["auto"]
         for f, row in zip(t["key"]["fakes"], t["res"]["rows"]):
-            d = agg.setdefault(fake_type(f), [0, 0, 0])
+            typ = over.get((faker_of[t["det"]], t["round"], f.get("id"))) or fake_type(f)
+            d = agg.setdefault(typ, [0, 0, 0])
             ok = row["result"] == "caught"
             d[0] += 1
             d[1] += ok
             d[2] += ok or appealed
     out = ["## 3. Fakes by type\n",
-           "Keys have no `type` field, so the type is inferred from the fake/truth word difference.\n",
+           "Keys have no `type` field: the type is inferred from the fake/truth word difference, with manual overrides from `tools/fake_types.csv`.\n",
            "| Type | Total | Caught automatically | Caught after appeal |", "|---|---|---|---|"]
     for k, (n, a, b) in sorted(agg.items()):
         out.append(f"| {k} | {n} | {a} | {b} |")

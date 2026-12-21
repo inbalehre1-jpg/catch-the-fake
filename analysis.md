@@ -26,13 +26,14 @@ TP = fakes matched by an accusation (caught + half), FN = missed fakes, FP = unm
 
 ## 3. Fakes by type
 
-Keys have no `type` field, so the type is inferred from the fake/truth word difference.
+Keys have no `type` field: the type is inferred from the fake/truth word difference, with manual overrides from `tools/fake_types.csv`.
 
 | Type | Total | Caught automatically | Caught after appeal |
 |---|---|---|---|
 | date | 3 | 3 | 3 |
+| name + number | 1 | 1 | 1 |
 | name/place | 6 | 5 | 6 |
 | negation | 4 | 4 | 4 |
-| number | 3 | 3 | 3 |
+| number | 2 | 2 | 2 |
 | other | 1 | 0 | 1 |
 | **all** | 17 | 15 | 17 |
