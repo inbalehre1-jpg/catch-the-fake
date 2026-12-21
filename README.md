@@ -7,7 +7,7 @@ A two-agent game: one agent plants factual fakes in a true text, and the other h
 | Agent   | Player     |
 |---------|------------|
 | agent-a | ענבל אהרה  |
-| agent-b | נוי        |
+| agent-b | נוי שלו        |
 
 ## 2. The game in short
 
