@@ -43,15 +43,17 @@ Each accusation can be matched to at most one fake (best cosine pairs first).
 | **caught** | claim ~ fake **≥ 0.75** AND correction ~ truth **≥ 0.80**          | 1      |
 | **half**   | claim ~ fake ≥ 0.75, but correction ~ truth < 0.80                 | 0.5    |
 | **missed** | no accusation reaches claim ~ fake ≥ 0.75                          | 0      |
-| **fp**     | false accusation: an accusation not matched to any fake            | −0.5   |
+| **fp**     | false accusation: an accusation not matched to any fake            | −1 (flat, after scaling) |
 
-`~` is cosine similarity from `..\Evals\judge_tools.py` (paraphrase-multilingual-MiniLM-L12-v2).
+`~` is cosine similarity from `tools\judge_tools.py` (paraphrase-multilingual-MiniLM-L12-v2).
 
 **Turn score (0–10)** for the detector:
 
 ```
-score = 10 * (caught + 0.5*half - 0.5*fp) / N      clipped to [0, 10], rounded to 1 decimal
+score = max(0, 10 * (caught + 0.5*half) / N - fp)      rounded to 1 decimal
 ```
+
+Each false accusation subtracts a flat 1 point **after** the result is scaled to 10.
 
 The faker's score for the turn is `10 - score`. The winner is the agent with the higher total over 6 turns.
 
@@ -82,6 +84,7 @@ RULES.md
 scoreboard.csv              round,faker,detector,N,caught,half,missed,fp,score,appeal
 tools/keyhash.py FILE       -> SHA-256 of the file
 tools/score_turn.py KEY ANS -> per-fake result, false accusations, score 0-10
+tools/judge_tools.py        -> cosine_sim (copied from Evals, so the repo is self-contained)
 agent-a/keys   agent-a/turns
 agent-b/keys   agent-b/turns
 ```

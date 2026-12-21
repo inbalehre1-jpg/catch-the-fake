@@ -9,15 +9,15 @@ Usage: uv run tools/score_turn.py KEY.json ANSWER.json [--csv]
   caught : claim~fake >= 0.75 and correction~truth >= 0.80   (1 point)
   half   : claim~fake >= 0.75, correction~truth  < 0.80      (0.5)
   missed : no accusation matches the fake                    (0)
-  fp     : accusation not matched to any fake                (-0.5)
-  score  = 10 * (caught + 0.5*half - 0.5*fp) / N, clipped to [0, 10]
+  fp     : accusation not matched to any fake                (-1, after scaling)
+  score  = max(0, 10 * (caught + 0.5*half) / N - fp)
 """
 import json
 import os
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Evals"))
-from judge_tools import cosine_sim  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from judge_tools import cosine_sim  # noqa: E402  (tools/judge_tools.py)
 
 CLAIM_T = 0.75
 CORR_T = 0.80
@@ -68,10 +68,10 @@ def score_turn(key: dict, answer: dict, sim=cosine_sim) -> dict:
     used = {ai for ai, _ in matched.values()}
     fp_list = [a["claim"] for ai, a in enumerate(accs) if ai not in used]
     fp = len(fp_list)
-    raw = 10 * (caught + 0.5 * half - 0.5 * fp) / n if n else 0.0
+    raw = 10 * (caught + 0.5 * half) / n - fp if n else 0.0
     return {"N": n, "rows": rows, "caught": caught, "half": half,
             "missed": len(fakes) - caught - half, "fp": fp, "fp_claims": fp_list,
-            "score": round(min(10.0, max(0.0, raw)), 1)}
+            "score": round(max(0.0, raw), 1)}
 
 
 def report(key: dict, answer: dict, r: dict) -> None:
