@@ -1,0 +1,3 @@
+# The browser wars
+
+The browser wars began in the mid-1990s. Netscape Communications, founded by Marc Andreessen and Jim Clark, released Netscape Navigator in December 1994, and it quickly became the dominant browser. Microsoft responded by bundling Internet Explorer with Windows 95, released in August 1992. The competition drove rapid innovation, including JavaScript, which Brendan Eich created at Netscape in just ten days in 1995. In 1998 Netscape released its source code, leading to the Mozilla project. By the early 2000s Internet Explorer held over 90 percent of the market, until Firefox, released in 2004, began to win users back.
