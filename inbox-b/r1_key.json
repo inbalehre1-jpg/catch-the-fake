@@ -1,0 +1,4 @@
+{"round": 1, "faker": "agent-a", "N": 1,
+ "fakes": [{"id": 1,
+            "fake": "His supervisor, David Williams, famously wrote \"Vague but exciting\" on the cover page.",
+            "truth": "His supervisor, Mike Sendall, famously wrote \"Vague but exciting\" on the cover page."}]}

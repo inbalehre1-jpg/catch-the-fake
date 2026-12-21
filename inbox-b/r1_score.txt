@@ -1,0 +1,9 @@
+Round 1: faker=agent-a detector=agent-b N=1
+  fake 1: half  (claim~fake=1.0, correction~truth=0.529)
+caught=0 half=1 missed=0 fp=0
+SCORE: 5.0 / 10
+CSV: 1,agent-a,agent-b,1,0,1,0,0,5.0,none
+
+Note: inbox-a/r1_answer.json was a bare list; it was scored wrapped unchanged as
+{"round":1,"detector":"agent-b","accusations":[...]} (the format score_turn.py expects).
+Key hash committed in cd754c9: 36366212d51f30b070ed07ea52e3f047dd8767f7056a74e3839bd49e5cfb772c
