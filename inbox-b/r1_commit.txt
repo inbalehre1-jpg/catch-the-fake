@@ -1,0 +1,2 @@
+round 1, faker agent-a, sha256 of agent-a/keys/r1_key.json:
+36366212d51f30b070ed07ea52e3f047dd8767f7056a74e3839bd49e5cfb772c
